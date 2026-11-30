@@ -3,13 +3,8 @@ const mongoose = require('mongoose');
 
 async function conectarBancoDados() {
   try {
-    const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI;
-
-    if (!MONGO_URI) {
-      throw new Error('A variável MONGO_URI não foi configurada.');
-    }
-
-    await mongoose.connect(MONGO_URI);
+   
+    await mongoose.connect("mongodb+srv://sarameirabg029_db_user:aluno@tcc.isaqvph.mongodb.net/");
 
     console.log('MongoDB conectado com sucesso!');
     console.log('Banco de dados:', mongoose.connection.name);
@@ -21,3 +16,7 @@ async function conectarBancoDados() {
 }
 
 module.exports = conectarBancoDados;
+
+
+
+
